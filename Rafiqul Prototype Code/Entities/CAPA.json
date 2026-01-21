@@ -1,0 +1,87 @@
+{
+  "name": "CAPA",
+  "type": "object",
+  "properties": {
+    "capa_id": {
+      "type": "string",
+      "description": "Unique CAPA identifier"
+    },
+    "facility_id": {
+      "type": "string",
+      "description": "Facility ID"
+    },
+    "deviation_id": {
+      "type": "string",
+      "description": "Source deviation ID"
+    },
+    "title": {
+      "type": "string",
+      "description": "CAPA title"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "corrective",
+        "preventive",
+        "both"
+      ],
+      "default": "corrective"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "created",
+        "assigned",
+        "investigation",
+        "action",
+        "verification",
+        "closed"
+      ],
+      "default": "created"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium"
+    },
+    "description": {
+      "type": "string",
+      "description": "CAPA description"
+    },
+    "corrective_action": {
+      "type": "string",
+      "description": "Corrective action details"
+    },
+    "preventive_action": {
+      "type": "string",
+      "description": "Preventive action details"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Assigned owner"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "completion_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "effectiveness_verified": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "capa_id",
+    "facility_id",
+    "title",
+    "type"
+  ]
+}

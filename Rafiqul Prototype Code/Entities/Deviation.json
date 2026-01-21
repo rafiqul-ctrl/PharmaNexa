@@ -1,0 +1,84 @@
+{
+  "name": "Deviation",
+  "type": "object",
+  "properties": {
+    "deviation_id": {
+      "type": "string",
+      "description": "Unique deviation identifier"
+    },
+    "facility_id": {
+      "type": "string",
+      "description": "Facility where deviation occurred"
+    },
+    "batch_id": {
+      "type": "string",
+      "description": "Related batch ID"
+    },
+    "product_sku": {
+      "type": "string",
+      "description": "Related product SKU"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "process",
+        "equipment",
+        "material",
+        "environmental",
+        "documentation",
+        "quality"
+      ],
+      "default": "process"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "minor",
+        "major",
+        "critical"
+      ],
+      "default": "minor"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "under_investigation",
+        "pending_capa",
+        "closed"
+      ],
+      "default": "open"
+    },
+    "description": {
+      "type": "string",
+      "description": "Deviation description"
+    },
+    "root_cause": {
+      "type": "string",
+      "description": "Identified root cause"
+    },
+    "detected_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Assigned investigator"
+    },
+    "capa_id": {
+      "type": "string",
+      "description": "Linked CAPA ID if exists"
+    }
+  },
+  "required": [
+    "deviation_id",
+    "facility_id",
+    "type",
+    "severity",
+    "description"
+  ]
+}

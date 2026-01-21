@@ -1,0 +1,67 @@
+{
+  "name": "Batch",
+  "type": "object",
+  "properties": {
+    "batch_id": {
+      "type": "string",
+      "description": "Unique batch identifier"
+    },
+    "facility_id": {
+      "type": "string",
+      "description": "Manufacturing facility"
+    },
+    "product_sku": {
+      "type": "string",
+      "description": "Product SKU"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "weighing",
+        "mixing",
+        "granulation",
+        "compression",
+        "coating",
+        "packaging",
+        "qa_release",
+        "completed"
+      ],
+      "default": "weighing"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "on_hold",
+        "released",
+        "rejected"
+      ],
+      "default": "in_progress"
+    },
+    "yield_percentage": {
+      "type": "number",
+      "description": "Batch yield percentage"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expected_completion": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "quantity": {
+      "type": "number",
+      "description": "Batch quantity in units"
+    },
+    "deviation_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "batch_id",
+    "facility_id",
+    "product_sku"
+  ]
+}

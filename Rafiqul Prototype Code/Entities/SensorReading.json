@@ -1,0 +1,54 @@
+{
+  "name": "SensorReading",
+  "type": "object",
+  "properties": {
+    "facility_id": {
+      "type": "string",
+      "description": "Facility ID"
+    },
+    "batch_id": {
+      "type": "string",
+      "description": "Related batch ID"
+    },
+    "sensor_type": {
+      "type": "string",
+      "enum": [
+        "temperature",
+        "humidity",
+        "pressure",
+        "ph",
+        "viscosity"
+      ],
+      "default": "temperature"
+    },
+    "value": {
+      "type": "number",
+      "description": "Sensor reading value"
+    },
+    "unit": {
+      "type": "string",
+      "description": "Unit of measurement"
+    },
+    "min_threshold": {
+      "type": "number",
+      "description": "Minimum acceptable value"
+    },
+    "max_threshold": {
+      "type": "number",
+      "description": "Maximum acceptable value"
+    },
+    "is_out_of_range": {
+      "type": "boolean",
+      "default": false
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "facility_id",
+    "sensor_type",
+    "value"
+  ]
+}

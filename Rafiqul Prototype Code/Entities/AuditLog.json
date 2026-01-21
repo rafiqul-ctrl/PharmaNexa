@@ -1,0 +1,60 @@
+{
+  "name": "AuditLog",
+  "type": "object",
+  "properties": {
+    "facility_id": {
+      "type": "string",
+      "description": "Facility ID"
+    },
+    "entity_type": {
+      "type": "string",
+      "description": "Type of entity affected"
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "ID of affected entity"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "create",
+        "update",
+        "delete",
+        "status_change",
+        "assignment",
+        "approval",
+        "review"
+      ],
+      "default": "create"
+    },
+    "user_role": {
+      "type": "string",
+      "description": "Role of user performing action"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Name of user"
+    },
+    "details": {
+      "type": "string",
+      "description": "Action details"
+    },
+    "previous_value": {
+      "type": "string",
+      "description": "Previous value if applicable"
+    },
+    "new_value": {
+      "type": "string",
+      "description": "New value if applicable"
+    },
+    "ip_address": {
+      "type": "string",
+      "description": "IP address"
+    }
+  },
+  "required": [
+    "entity_type",
+    "action",
+    "user_name"
+  ]
+}

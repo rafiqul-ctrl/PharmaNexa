@@ -1,0 +1,52 @@
+{
+  "name": "Facility",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Facility name (e.g., Plant A - Newark)"
+    },
+    "code": {
+      "type": "string",
+      "description": "Facility code identifier"
+    },
+    "location": {
+      "type": "string",
+      "description": "City, State"
+    },
+    "compliance_score": {
+      "type": "number",
+      "description": "Compliance readiness score 0-100"
+    },
+    "open_deviations": {
+      "type": "number",
+      "description": "Count of open deviations"
+    },
+    "open_capas": {
+      "type": "number",
+      "description": "Count of open CAPAs"
+    },
+    "audit_readiness_score": {
+      "type": "number",
+      "description": "Audit readiness score 0-100"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "operational",
+        "under_review",
+        "maintenance"
+      ],
+      "default": "operational"
+    },
+    "last_inspection_date": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "name",
+    "code",
+    "location"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "Document",
+  "type": "object",
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "description": "Unique document identifier"
+    },
+    "facility_id": {
+      "type": "string",
+      "description": "Facility ID"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "sop",
+        "batch_record",
+        "validation_report",
+        "deviation_report",
+        "capa_report",
+        "audit_report"
+      ],
+      "default": "sop"
+    },
+    "title": {
+      "type": "string",
+      "description": "Document title"
+    },
+    "version": {
+      "type": "string",
+      "description": "Document version"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "under_review",
+        "approved",
+        "superseded",
+        "expired"
+      ],
+      "default": "draft"
+    },
+    "effective_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Document owner"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "File URL"
+    }
+  },
+  "required": [
+    "document_id",
+    "facility_id",
+    "type",
+    "title"
+  ]
+}

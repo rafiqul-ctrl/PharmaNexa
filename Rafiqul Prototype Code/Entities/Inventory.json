@@ -1,0 +1,57 @@
+{
+  "name": "Inventory",
+  "type": "object",
+  "properties": {
+    "facility_id": {
+      "type": "string",
+      "description": "Facility ID"
+    },
+    "item_type": {
+      "type": "string",
+      "enum": [
+        "raw_material",
+        "wip",
+        "finished_goods"
+      ],
+      "default": "raw_material"
+    },
+    "item_name": {
+      "type": "string",
+      "description": "Item name"
+    },
+    "sku": {
+      "type": "string",
+      "description": "SKU if applicable"
+    },
+    "quantity": {
+      "type": "number",
+      "description": "Current quantity"
+    },
+    "unit": {
+      "type": "string",
+      "description": "Unit of measure"
+    },
+    "reorder_point": {
+      "type": "number",
+      "description": "Reorder threshold"
+    },
+    "safety_stock": {
+      "type": "number",
+      "description": "Safety stock level"
+    },
+    "days_of_supply": {
+      "type": "number",
+      "description": "Days of supply remaining"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "facility_id",
+    "item_type",
+    "item_name",
+    "quantity"
+  ]
+}

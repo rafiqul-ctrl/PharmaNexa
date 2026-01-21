@@ -1,0 +1,58 @@
+{
+  "name": "Product",
+  "type": "object",
+  "properties": {
+    "sku": {
+      "type": "string",
+      "description": "Product SKU"
+    },
+    "name": {
+      "type": "string",
+      "description": "Product name"
+    },
+    "therapeutic_area": {
+      "type": "string",
+      "description": "Therapeutic classification"
+    },
+    "facility_id": {
+      "type": "string",
+      "description": "Manufacturing facility ID"
+    },
+    "shortage_risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "low"
+    },
+    "days_to_stockout": {
+      "type": "number",
+      "description": "Estimated days until stockout"
+    },
+    "current_inventory": {
+      "type": "number",
+      "description": "Current inventory units"
+    },
+    "monthly_demand": {
+      "type": "number",
+      "description": "Average monthly demand"
+    },
+    "production_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "pending",
+        "suspended"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "sku",
+    "name",
+    "facility_id"
+  ]
+}

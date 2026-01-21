@@ -1,0 +1,53 @@
+{
+  "name": "Supplier",
+  "type": "object",
+  "properties": {
+    "supplier_id": {
+      "type": "string",
+      "description": "Unique supplier identifier"
+    },
+    "name": {
+      "type": "string",
+      "description": "Supplier name"
+    },
+    "material_type": {
+      "type": "string",
+      "description": "Type of material supplied"
+    },
+    "lead_time_days": {
+      "type": "number",
+      "description": "Average lead time in days"
+    },
+    "on_time_delivery_rate": {
+      "type": "number",
+      "description": "On-time delivery percentage"
+    },
+    "quality_rating": {
+      "type": "number",
+      "description": "Quality rating 0-100"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "conditional",
+        "under_review",
+        "suspended"
+      ],
+      "default": "approved"
+    },
+    "location": {
+      "type": "string",
+      "description": "Supplier location"
+    },
+    "is_backup": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "supplier_id",
+    "name",
+    "material_type"
+  ]
+}
